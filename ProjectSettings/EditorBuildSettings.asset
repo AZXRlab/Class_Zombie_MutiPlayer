@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Lobby.unity
+    guid: fa0875de70e381f4195d654c41546f3b
+  - enabled: 1
     path: Assets/Scenes/ZWorld.unity
     guid: 0a530f31f44a6ab4daf3a655cc0d089c
   m_configObjects: {}
