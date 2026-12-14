@@ -52,6 +52,8 @@ public class UIManager : MonoBehaviour
     // 게임 재시작
     public void GameRestart() 
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // 싱글 플레이어 : SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // 멀티 플레이어 : 씬을 다시 읽지 않고 서버에 재시작을 요청
+        GameManager.instance.RequestRestartRpc();
     }
 }

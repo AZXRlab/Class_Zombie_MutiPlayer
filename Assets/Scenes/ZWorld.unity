@@ -182,8 +182,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 154408148}
-  - component: {fileID: 154408147}
   - component: {fileID: 154408149}
+  - component: {fileID: 154408147}
   m_Layer: 0
   m_Name: Zombie Spawner
   m_TagString: Untagged
@@ -203,9 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f13996c0162ba0c4086f2c623afe8705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawner
-  nightVolume: {fileID: 355460077}
-  fullNightWave: 8
-  moodBlendSpeed: 0.5
+  ShowTopMostFoldoutHeaderGroup: 1
   zombiePrefab: {fileID: 5783567362086043194, guid: 30319327443dbca4586316a5c302028f,
     type: 3}
   zombieDatas:
@@ -217,6 +215,9 @@ MonoBehaviour:
   - {fileID: 2074963510}
   - {fileID: 2074963509}
   - {fileID: 2074963508}
+  nightVolume: {fileID: 355460077}
+  fullNightWave: 8
+  moodBlendSpeed: 0.5
 --- !u!4 &154408148
 Transform:
   m_ObjectHideFlags: 0
@@ -259,6 +260,37 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!1 &201444865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 201444866}
+  m_Layer: 0
+  m_Name: SpawnPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &201444866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201444865}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.24218278, z: -0, w: 0.97023064}
+  m_LocalPosition: {x: 0, y: 0.42, z: -1.11}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1222802436}
+  m_LocalEulerAnglesHint: {x: 0, y: -28.031, z: 0}
 --- !u!1 &355460076
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,6 +840,37 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &1114058080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114058081}
+  m_Layer: 0
+  m_Name: SpawnPoint4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1114058081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114058080}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.5628595, z: -0, w: 0.8265527}
+  m_LocalPosition: {x: -1.09, y: 0.43, z: -10.82}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1222802436}
+  m_LocalEulerAnglesHint: {x: 0, y: -68.508, z: 0}
 --- !u!1 &1143106284
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,6 +920,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1222802434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1222802436}
+  - component: {fileID: 1222802435}
+  - component: {fileID: 1222802437}
+  m_Layer: 0
+  m_Name: PlayerSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1222802435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222802434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1245520478
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!4 &1222802436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222802434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.84287, y: -0, z: 2.98086}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 201444866}
+  - {fileID: 1465428613}
+  - {fileID: 1817083471}
+  - {fileID: 1114058081}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1222802437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222802434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a0e0ade5845764fb7ed55cf986de28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerPrefab: {fileID: 1225210586341373924, guid: 02e65ac801eb29c469eca6a068647b21,
+    type: 3}
+  spawnPoints:
+  - {fileID: 201444866}
+  - {fileID: 1465428613}
+  - {fileID: 1817083471}
+  - {fileID: 1114058081}
 --- !u!1 &1332453721
 GameObject:
   m_ObjectHideFlags: 0
@@ -866,8 +1013,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1332453723}
-  - component: {fileID: 1332453722}
   - component: {fileID: 1332453724}
+  - component: {fileID: 1332453722}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -887,6 +1034,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e090a9750849f49c282494b652e54999, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!4 &1332453723
 Transform:
   m_ObjectHideFlags: 0
@@ -1022,6 +1170,37 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2053566289}
   m_SourcePrefab: {fileID: 100100000, guid: 49b04053ea2dc49ae8eae12418134ef1, type: 3}
+--- !u!1 &1465428612
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1465428613}
+  m_Layer: 0
+  m_Name: SpawnPoint2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1465428613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465428612}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.6862699, z: -0, w: 0.727347}
+  m_LocalPosition: {x: -0.187, y: 0.57, z: 7.178}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1222802436}
+  m_LocalEulerAnglesHint: {x: 0, y: 86.671, z: 0}
 --- !u!1001 &1476148011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1373,6 +1552,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1817083470
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1817083471}
+  m_Layer: 0
+  m_Name: SpawnPoint3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1817083471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817083470}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.9998734, z: -0, w: -0.015912566}
+  m_LocalPosition: {x: 9.43, y: 0.38, z: 0.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1222802436}
+  m_LocalEulerAnglesHint: {x: 0, y: -181.824, z: 0}
 --- !u!1 &2053566284 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1742034904936468, guid: 49b04053ea2dc49ae8eae12418134ef1,
@@ -1727,3 +1937,4 @@ SceneRoots:
   - {fileID: 1332453723}
   - {fileID: 1143106286}
   - {fileID: 355460078}
+  - {fileID: 1222802436}

@@ -20,12 +20,16 @@ public class PlayerHealth : LivingEntity {
     private NetworkAnimator networkAnimator;
     private PlayerMovement playerMovement;
     private PlayerShooter playerShooter;
+    private Animator playerAnimator;
 
     private void Awake() {
         playerAudioPlayer = GetComponent<AudioSource>();
         networkAnimator = GetComponent<NetworkAnimator>();
         playerMovement = GetComponent<PlayerMovement>();
         playerShooter = GetComponent<PlayerShooter>();
+        playerAnimator = GetComponent<Animator>();
+        onDeath += () => GameManager.instance.CheckAllPlayersDead();
+        // 내가 죽을 때마다 전원 사망인지 검사
     }
 
     public override void OnNetworkSpawn() {
@@ -40,12 +44,30 @@ public class PlayerHealth : LivingEntity {
         healthSlider.value = current;
     }
 
-    protected override void OnDeadChanged(bool isDead) {
-        if (!isDead) return;
-        healthSlider.gameObject.SetActive(false);
-        playerAudioPlayer.PlayOneShot(deathClip);
-        playerMovement.enabled = false;
-        playerShooter.enabled = false;
+    protected override void OnDeadChanged(bool isDead) 
+    {
+        if (isDead)
+        {
+            healthSlider.gameObject.SetActive(false);
+            playerAudioPlayer.PlayOneShot(deathClip);
+            playerMovement.enabled = false;
+            playerShooter.enabled = false;
+        } 
+        else
+        {
+            healthSlider.gameObject.SetActive(true);
+            healthSlider.value = health;
+            playerMovement.enabled = true;
+            playerShooter.enabled = true;
+            playerAnimator.Rebind();    // Die 상태 -> 초기 상태
+            if (IsOwner)
+            {
+                vignetteValue = 0f;
+                if (damageVignette != null) damageVignette.SetFloat(IntensityId, 0f);
+                // 머티리얼 값도 같이 0으로
+            }
+            // 피격 비네트 즉시 해제 (죽을 때 맞은 붉은 화면이 부활 화면에 남지 않게)
+        }      
     }
 
     // ── 판정 : 서버 ──
@@ -59,6 +81,17 @@ public class PlayerHealth : LivingEntity {
         if (!IsServer) return;
         base.Die();
         networkAnimator.SetTrigger("Die");   // Trigger 는 NetworkAnimator 로
+    }
+
+    public void Revive(Vector3 position, Quaternion rotation)
+    {
+        if (!IsServer || !dead) return;
+        GetComponent<NetworkTransform>().Teleport(position, rotation, transform.localScale);
+        Rigidbody body = GetComponent<Rigidbody>();     // 물리 위치도 이동
+        body.position = position;
+        body.rotation = rotation;
+        health = startingHealth;
+        dead = false;       // -> 모든 PC의 OnDeadChanged(false)
     }
 
     private void OnTriggerEnter(Collider other) {

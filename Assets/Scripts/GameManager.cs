@@ -1,63 +1,79 @@
-﻿using UnityEngine;
+﻿using Unity.Netcode;
+using UnityEngine;
 
-// 점수와 게임 오버 여부를 관리하는 게임 매니저
-public class GameManager : MonoBehaviour {
-    // 싱글톤 접근용 프로퍼티
-    public static GameManager instance
-    {
-        get
-        {
-            // 만약 싱글톤 변수에 아직 오브젝트가 할당되지 않았다면
-            if (m_instance == null)
-            {
-                // 씬에서 GameManager 오브젝트를 찾아 할당
-                m_instance = FindFirstObjectByType<GameManager>();
-            }
-
-            // 싱글톤 오브젝트를 반환
+public class GameManager : NetworkBehaviour {
+    public static GameManager instance {
+        get {
+            if (m_instance == null) m_instance = FindAnyObjectByType<GameManager>();
             return m_instance;
         }
     }
+    private static GameManager m_instance;
 
-    private static GameManager m_instance; // 싱글톤이 할당될 static 변수
+    private NetworkVariable<int> netScore = new NetworkVariable<int>();
+    private NetworkVariable<bool> netGameover = new NetworkVariable<bool>();
 
-    private int score = 0; // 현재 게임 점수
-    public bool isGameover { get; private set; } // 게임 오버 상태
+    public bool isGameover => netGameover.Value;
 
-    private void Awake() 
-    {
-        // 씬에 싱글톤 오브젝트가 된 다른 GameManager 오브젝트가 있다면
-        if (instance != this)
-        {
-            // 자신을 파괴
-            Destroy(gameObject);
-        }
-    }
-    private void Start() 
-    {
-        // 11주차 : 플레이어가 접속 후에 생성되므로 시작 시점엔 찾을 수 없다.
-        // 협동 게임오버 규칙은 14주차에 PlayerSpawner에서 다시 연결한다.
-        // 플레이어 캐릭터의 사망 이벤트 발생시 게임 오버
-        // FindFirstObjectByType<PlayerHealth>().onDeath += EndGame;
-    }
-    // 점수를 추가하고 UI 갱신
-    public void AddScore(int newScore) 
-    {
-        // 게임 오버가 아닌 상태에서만 점수 증가 가능
-        if (!isGameover)
-        {
-            // 점수 추가
-            score += newScore;
-            // 점수 UI 텍스트 갱신
-            UIManager.instance.UpdateScoreText(score);
-        }
+    private void Awake() {
+        if (instance != this) Destroy(gameObject);
     }
 
-    // 게임 오버 처리
+    public override void OnNetworkSpawn() {
+        netScore.OnValueChanged += OnScoreChanged;
+        netGameover.OnValueChanged += OnGameoverChanged;
+        UIManager.instance.UpdateScoreText(netScore.Value);
+        UIManager.instance.SetActiveGameoverUI(netGameover.Value);
+    }
+
+    public override void OnNetworkDespawn() {
+        netScore.OnValueChanged -= OnScoreChanged;
+        netGameover.OnValueChanged -= OnGameoverChanged;
+    }
+
+    public void AddScore(int newScore) {
+        if (!IsServer || isGameover) return;
+        netScore.Value += newScore;
+    }
+
     public void EndGame() {
-        // 게임 오버 상태를 참으로 변경
-        isGameover = true;
-        // 게임 오버 UI를 활성화
-        UIManager.instance.SetActiveGameoverUI(true);
+        if (!IsServer) return;
+        netGameover.Value = true;
     }
+
+    // 서버 : 플레이어가 죽을 때마다 호출
+    public void CheckAllPlayersDead() {
+        if (!IsServer) return;
+        foreach (NetworkClient client in NetworkManager.ConnectedClientsList) {
+            if (client.PlayerObject == null) continue;
+            PlayerHealth playerHealth = client.PlayerObject.GetComponent<PlayerHealth>();
+            if (playerHealth != null && !playerHealth.dead) return;
+        }
+        EndGame();
+    }
+
+    // 누구나 재시작 버튼을 누르면 서버에서 실행
+    [Rpc(SendTo.Server)]
+    public void RequestRestartRpc() {
+        if (!isGameover) return;
+        netScore.Value = 0;
+        FindAnyObjectByType<ZombieSpawner>().ResetWaves();
+        ReviveAll();
+        netGameover.Value = false;
+    }
+
+    // 서버 : 죽은 플레이어를 스폰 지점에서 부활
+    public void ReviveAll() {
+        if (!IsServer) return;
+        Transform[] points = PlayerSpawner.instance.spawnPoints;
+        int i = 0;
+        foreach (NetworkClient client in NetworkManager.ConnectedClientsList) {
+            if (client.PlayerObject == null) continue;
+            Transform point = points[i++ % points.Length];
+            client.PlayerObject.GetComponent<PlayerHealth>().Revive(point.position, point.rotation);
+        }
+    }
+
+    private void OnScoreChanged(int previous, int current) => UIManager.instance.UpdateScoreText(current);
+    private void OnGameoverChanged(bool previous, bool current) => UIManager.instance.SetActiveGameoverUI(current);
 }

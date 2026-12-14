@@ -63,6 +63,12 @@ public class Gun : NetworkBehaviour {
         lastFireTime = 0;
     }
 
+    private void OnEnable()
+    {
+        if (!IsSpawned || !IsServer) return;    // 처음 생성될 때(스폰 전)는 건너뜀
+        state = magAmmo > 0 ? State.Ready : State.Empty;
+    }
+
     // PlayerShooter(서버)가 호출
     public void Fire() {
         if (!IsServer) return;
